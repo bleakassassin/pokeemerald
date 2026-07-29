@@ -2277,6 +2277,18 @@ static void PadTrainerName(u8 *name, const u8 *string)
     }    
 }
 
+static void PadTrainerNameDecap(u8 *name) // 00 as trash bytes for OT name seems to pass legality checks for decapped (nick)names
+{
+    s8 i;
+
+    for (i = 0; i < PLAYER_NAME_LENGTH; i++)
+    {
+        name[i] = gSaveBlock2Ptr->playerName[i];
+        if (i > StringLength(gSaveBlock2Ptr->playerName))
+            name[i] = CHAR_SPACE;
+    }    
+}
+
 void ZeroBoxMonData(struct BoxPokemon *boxMon)
 {
     u8 *raw = (u8 *)boxMon;
@@ -2508,12 +2520,10 @@ void CreateBoxMon(struct BoxPokemon *boxMon, u16 species, u8 level, u8 fixedIV, 
     EncryptBoxMon(boxMon);
     GetSpeciesName(speciesName, species);
     if (string != NULL)
-    {
         PadTrainerName(otName, string);
-        SetBoxMonData(boxMon, MON_DATA_OT_NAME, otName);
-    }
     else
-        SetBoxMonData(boxMon, MON_DATA_OT_NAME, gSaveBlock2Ptr->playerName);
+        PadTrainerNameDecap(otName);
+    SetBoxMonData(boxMon, MON_DATA_OT_NAME, otName);
     SetBoxMonData(boxMon, MON_DATA_NICKNAME, speciesName);
     SetBoxMonData(boxMon, MON_DATA_LANGUAGE, &gGameLanguage);
     SetBoxMonData(boxMon, MON_DATA_SPECIES, &species);
@@ -4946,12 +4956,10 @@ u8 GiveMonToPlayer(struct Pokemon *mon)
     }
 
     if (string != NULL)
-    {
         PadTrainerName(otName, string);
-        SetMonData(mon, MON_DATA_OT_NAME, otName);
-    }
     else
-        SetMonData(mon, MON_DATA_OT_NAME, gSaveBlock2Ptr->playerName);
+        PadTrainerNameDecap(otName);
+    SetMonData(mon, MON_DATA_OT_NAME, otName);
     SetMonData(mon, MON_DATA_OT_GENDER, &otGender);
     SetMonData(mon, MON_DATA_OT_ID, &otId);
 
