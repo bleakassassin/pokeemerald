@@ -6412,8 +6412,8 @@
                 "species": "SPECIES_PONYTA"
               },
               {
-                "min_level": 25,
-                "max_level": 25,
+                "min_level": 26,
+                "max_level": 26,
                 "species": "SPECIES_HOPPIP"
               },
               {
@@ -6422,8 +6422,8 @@
                 "species": "SPECIES_DELIBIRD"
               },
               {
-                "min_level": 20,
-                "max_level": 20,
+                "min_level": 22,
+                "max_level": 22,
                 "species": "SPECIES_HOPPIP"
               },
               {
@@ -6432,23 +6432,13 @@
                 "species": "SPECIES_PONYTA"
               },
               {
-                "min_level": 15,
-                "max_level": 15,
+                "min_level": 18,
+                "max_level": 18,
                 "species": "SPECIES_HOPPIP"
               },
               {
-                "min_level": 15,
-                "max_level": 15,
-                "species": "SPECIES_HOPPIP"
-              },
-              {
-                "min_level": 10,
-                "max_level": 10,
-                "species": "SPECIES_HOPPIP"
-              },
-              {
-                "min_level": 5,
-                "max_level": 5,
+                "min_level": 14,
+                "max_level": 14,
                 "species": "SPECIES_HOPPIP"
               },
               {
@@ -6457,8 +6447,18 @@
                 "species": "SPECIES_HOPPIP"
               },
               {
-                "min_level": 5,
-                "max_level": 5,
+                "min_level": 6,
+                "max_level": 6,
+                "species": "SPECIES_HOPPIP"
+              },
+              {
+                "min_level": 10,
+                "max_level": 10,
+                "species": "SPECIES_HOPPIP"
+              },
+              {
+                "min_level": 6,
+                "max_level": 6,
                 "species": "SPECIES_HOPPIP"
               }
             ]
@@ -13399,9 +13399,9 @@
                 "species": "SPECIES_DITTO"
               },
               {
-                "min_level": 38,
-                "max_level": 38,
-                "species": "SPECIES_DIGLETT"
+                "min_level": 30,
+                "max_level": 30,
+                "species": "SPECIES_DUNSPARCE"
               },
               {
                 "min_level": 43,
@@ -13409,9 +13409,9 @@
                 "species": "SPECIES_DITTO"
               },
               {
-                "min_level": 44,
-                "max_level": 44,
-                "species": "SPECIES_DUGTRIO"
+                "min_level": 35,
+                "max_level": 35,
+                "species": "SPECIES_DUNSPARCE"
               },
               {
                 "min_level": 45,
@@ -13431,7 +13431,7 @@
               {
                 "min_level": 30,
                 "max_level": 40,
-                "species": "SPECIES_DUNSPARCE"
+                "species": "SPECIES_GEODUDE"
               },
               {
                 "min_level": 35,
