@@ -409,15 +409,11 @@ static void CreateWildMon(u16 species, u8 level)
 
     if (species == gLastWildSpecies)
     {
-        if (gMapHeader.mapType == MAP_TYPE_ROUTE && (MetatileBehavior_IsLandWildEncounter(MapGridGetMetatileBehaviorAt(x, y)) == TRUE))
+        if ((gMapHeader.mapType == MAP_TYPE_ROUTE && (MetatileBehavior_IsLandWildEncounter(MapGridGetMetatileBehaviorAt(x, y)) == TRUE))
+            || gIsFishingEncounter == TRUE)
         {
-            if (gChainEncounterStreak <= 40)
+            if (gChainEncounterStreak < 40)
                 gChainEncounterStreak++;
-        }
-        else if (gIsFishingEncounter == TRUE)
-        {
-            if (gChainEncounterStreak <= 20)
-                gChainEncounterStreak += 2;
         }
     }
     else
