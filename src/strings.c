@@ -1102,6 +1102,7 @@ const u8 gText_Iron1BP[] = _("IRON{CLEAR_TO 100}1BP");
 const u8 gText_Zinc1BP[] = _("ZINC{CLEAR_TO 100}1BP");
 const u8 gText_Carbos1BP[] = _("CARBOS{CLEAR_TO 100}1BP");
 const u8 gText_HpUp1BP[] = _("HP UP{CLEAR_TO 100}1BP");
+const u8 gText_PpUp10BP[] = _("PP UP{CLEAR_TO 94}10BP");
 const u8 gText_MachoBrace10BP[] = _("MACHO BRACE{CLEAR_TO 94}10BP");
 const u8 gText_RareCandy20BP[] = _("RARE CANDY{CLEAR_TO 94}20BP");
 const u8 gText_AbilityCapsule50BP[] = _("ABILITY CAP{CLEAR_TO 94}50BP");

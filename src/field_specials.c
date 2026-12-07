@@ -2369,7 +2369,7 @@ void ShowScrollableMultichoice(void)
         break;
     case SCROLL_MULTI_BF_EXCHANGE_CORNER_VITAMIN_VENDOR:
         task->tMaxItemsOnScreen = MAX_SCROLL_MULTI_ON_SCREEN;
-        task->tNumItems = 15;
+        task->tNumItems = 16;
         task->tLeft = 14;
         task->tTop = 1;
         task->tWidth = 15;
@@ -2379,7 +2379,7 @@ void ShowScrollableMultichoice(void)
         break;
     case SCROLL_MULTI_BF_EXCHANGE_CORNER_VITAMIN_VENDOR_S:
         task->tMaxItemsOnScreen = MAX_SCROLL_MULTI_ON_SCREEN;
-        task->tNumItems = 16;
+        task->tNumItems = 17;
         task->tLeft = 14;
         task->tTop = 1;
         task->tWidth = 15;
@@ -2389,7 +2389,7 @@ void ShowScrollableMultichoice(void)
         break;
     case SCROLL_MULTI_BF_EXCHANGE_CORNER_VITAMIN_VENDOR_G:
         task->tMaxItemsOnScreen = MAX_SCROLL_MULTI_ON_SCREEN;
-        task->tNumItems = 17;
+        task->tNumItems = 18;
         task->tLeft = 14;
         task->tTop = 1;
         task->tWidth = 15;
@@ -2559,6 +2559,7 @@ static const u8 *const sScrollableMultichoiceOptions[][MAX_SCROLL_MULTI_LENGTH] 
         gText_Zinc1BP,
         gText_Carbos1BP,
         gText_HpUp1BP,
+        gText_PpUp10BP,
         gText_MachoBrace10BP,
         gText_RareCandy20BP,
         gText_AbilityCapsule50BP,
@@ -2577,6 +2578,7 @@ static const u8 *const sScrollableMultichoiceOptions[][MAX_SCROLL_MULTI_LENGTH] 
         gText_Zinc1BP,
         gText_Carbos1BP,
         gText_HpUp1BP,
+        gText_PpUp10BP,
         gText_MachoBrace10BP,
         gText_RareCandy20BP,
         gText_AbilityCapsule50BP,
@@ -2596,6 +2598,7 @@ static const u8 *const sScrollableMultichoiceOptions[][MAX_SCROLL_MULTI_LENGTH] 
         gText_Zinc1BP,
         gText_Carbos1BP,
         gText_HpUp1BP,
+        gText_PpUp10BP,
         gText_MachoBrace10BP,
         gText_RareCandy20BP,
         gText_AbilityCapsule50BP,
