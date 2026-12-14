@@ -2028,7 +2028,7 @@ static bool8 Fishing_NotEvenNibble(struct Task *task)
     StartSpriteAnim(&gSprites[gPlayerAvatar.spriteId], GetFishingNoCatchDirectionAnimNum(GetPlayerFacingDirection()));
     FillWindowPixelBuffer(0, PIXEL_FILL(1));
     AddTextPrinterParameterized2(0, gSaveBlock2Ptr->optionsCurrentFont, gText_NotEvenANibble, 1, 0, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
-    gChainEncounterStreak = 0;
+    gFishChainEncounterStreak = 0;
     gLastWildSpecies = SPECIES_NONE;
     task->tStep = FISHING_SHOW_RESULT;
     return TRUE;
@@ -2040,7 +2040,7 @@ static bool8 Fishing_GotAway(struct Task *task)
     StartSpriteAnim(&gSprites[gPlayerAvatar.spriteId], GetFishingNoCatchDirectionAnimNum(GetPlayerFacingDirection()));
     FillWindowPixelBuffer(0, PIXEL_FILL(1));
     AddTextPrinterParameterized2(0, gSaveBlock2Ptr->optionsCurrentFont, gText_ItGotAway, 1, 0, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
-    gChainEncounterStreak = 0;
+    gFishChainEncounterStreak = 0;
     gLastWildSpecies = SPECIES_NONE;
     task->tStep++;
     return TRUE;

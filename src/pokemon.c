@@ -2592,7 +2592,11 @@ void CreateMonWithNature(struct Pokemon *mon, u16 species, u8 level, u8 fixedIV,
 
     if (FlagGet(FLAG_RECEIVED_SHINY_CHARM) == TRUE)
         shinyRolls += 4;
-    shinyRolls += (gChainEncounterStreak * 2);
+
+    if (gIsFishingEncounter == TRUE)
+        shinyRolls += (gFishChainEncounterStreak * 2);
+    else
+        shinyRolls += (gLandChainEncounterStreak * 2);
 
     do
     {
@@ -2603,6 +2607,9 @@ void CreateMonWithNature(struct Pokemon *mon, u16 species, u8 level, u8 fixedIV,
         shinyValue = GET_SHINY_VALUE(otId, personality);
         i++;
     } while (shinyValue >= SHINY_ODDS && i < shinyRolls);
+
+    if (shinyValue < SHINY_ODDS && gIsFishingEncounter == TRUE)
+        gFishChainEncounterStreak = 0;
 
     CreateMon(mon, species, level, fixedIV, TRUE, personality, OT_ID_PLAYER_ID, 0);
 }
@@ -2622,7 +2629,11 @@ void CreateMonWithGenderNatureLetter(struct Pokemon *mon, u16 species, u8 level,
 
     if (FlagGet(FLAG_RECEIVED_SHINY_CHARM) == TRUE)
         shinyRolls += 4;
-    shinyRolls += (gChainEncounterStreak * 2);
+
+    if (gIsFishingEncounter == TRUE)
+        shinyRolls += (gFishChainEncounterStreak * 2);
+    else
+        shinyRolls += (gLandChainEncounterStreak * 2);
 
     if ((u8)(unownLetter - 1) < NUM_UNOWN_FORMS)
     {
@@ -2649,6 +2660,9 @@ void CreateMonWithGenderNatureLetter(struct Pokemon *mon, u16 species, u8 level,
         i++;
         } while (shinyValue >= SHINY_ODDS && i < shinyRolls);
     }
+
+    if (shinyValue < SHINY_ODDS && gIsFishingEncounter == TRUE)
+        gFishChainEncounterStreak = 0;
 
     CreateMon(mon, species, level, fixedIV, TRUE, personality, OT_ID_PLAYER_ID, 0);
 }

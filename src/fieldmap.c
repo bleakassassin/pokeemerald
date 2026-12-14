@@ -65,7 +65,7 @@ void InitMap(void)
     InitMapLayoutData(&gMapHeader);
     SetOccupiedSecretBaseEntranceMetatiles(gMapHeader.events);
     RunOnLoadMapScript();
-    gChainEncounterStreak = 0;
+    gLandChainEncounterStreak = 0;
     gLastWildSpecies = SPECIES_NONE;
 }
 
