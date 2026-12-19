@@ -3391,10 +3391,15 @@ static void Task_HandleInfoScreenInput(u8 taskId)
             PlaySE(SE_PIN);
             break;
         case CRY_SCREEN:
-            BeginNormalPaletteFade(PALETTES_ALL & ~(0x14), 0, 0, 0x10, RGB_BLACK);
-            sPokedexView->screenSwitchState = 2;
-            gTasks[taskId].func = Task_SwitchScreensFromInfoScreen;
-            PlaySE(SE_PIN);
+            if (gSaveBlock2Ptr->optionsMuteCries == TRUE)
+                PlaySE(SE_FAILURE);
+            else
+            {
+                BeginNormalPaletteFade(PALETTES_ALL & ~(0x14), 0, 0, 0x10, RGB_BLACK);
+                sPokedexView->screenSwitchState = 2;
+                gTasks[taskId].func = Task_SwitchScreensFromInfoScreen;
+                PlaySE(SE_PIN);
+            }
             break;
         case SIZE_SCREEN:
             if (!sPokedexListItem->owned)
@@ -3528,7 +3533,10 @@ static void Task_SwitchScreensFromAreaScreen(u8 taskId)
             gTasks[taskId].func = Task_LoadInfoScreen;
             break;
         case 2:
-            gTasks[taskId].func = Task_LoadCryScreen;
+            if (gSaveBlock2Ptr->optionsMuteCries == TRUE)
+                gTasks[taskId].func = Task_LoadSizeScreen;
+            else
+                gTasks[taskId].func = Task_LoadCryScreen;
             break;
         }
     }
@@ -3857,7 +3865,10 @@ static void Task_SwitchScreensFromSizeScreen(u8 taskId)
             gTasks[taskId].func = Task_LoadInfoScreen;
             break;
         case 2:
-            gTasks[taskId].func = Task_LoadCryScreen;
+            if (gSaveBlock2Ptr->optionsMuteCries == TRUE)
+                gTasks[taskId].func = Task_LoadAreaScreen;
+            else
+                gTasks[taskId].func = Task_LoadCryScreen;
             break;
         }
     }

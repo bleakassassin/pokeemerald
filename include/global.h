@@ -538,7 +538,9 @@ struct SaveBlock2
              u16 optionsMessageBox:1; // OPTIONS_MESSAGE_BOX_[GREEN/BLUE]
              u16 optionsGiveNicknames:1; // OPTIONS_GIVE_NICNKAMES_[ON/OFF]
              u16 optionsMuteMusic:1; // whether music should be muted
-             //u16 padding:9;
+             u16 optionsMuteSfx:1; // whether sfx should be muted
+             u16 optionsMuteCries:1; // whether cries should be muted
+             //u16 padding:7;
     /*0x18*/ struct Pokedex pokedex;
     /*0x90*/ u8 outfitId:7;
     /*0x90*/ u8 autoRun:1;

@@ -31,6 +31,8 @@ enum
     MENUITEM_MATCHCALL,
     MENUITEM_SOUND,
     MENUITEM_MUSIC,
+    MENUITEM_SFX,
+    MENUITEM_CRIES,
     MENUITEM_BUTTONMODE,
     MENUITEM_UNITSYSTEM,
     MENUITEM_MESSAGEBOX,
@@ -101,6 +103,8 @@ static const sItemFunctions[MENUITEM_COUNT] =
     [MENUITEM_NICKNAMES]    = {DrawChoices_BattleScene, ProcessInput_Options_Two},
     [MENUITEM_SOUND]        = {DrawChoices_Sound,       ProcessInput_Sound},
     [MENUITEM_MUSIC]        = {DrawChoices_BattleScene, ProcessInput_MusicPlayback},
+    [MENUITEM_SFX]          = {DrawChoices_BattleScene, ProcessInput_Options_Two},
+    [MENUITEM_CRIES]        = {DrawChoices_BattleScene, ProcessInput_Options_Two},
     [MENUITEM_BUTTONMODE]   = {DrawChoices_ButtonMode,  ProcessInput_Options_Two},
     [MENUITEM_UNITSYSTEM]   = {DrawChoices_UnitSystem,  ProcessInput_Options_Two},
     [MENUITEM_MESSAGEBOX]   = {DrawChoices_MessageBox,  ProcessInput_Options_Two},
@@ -128,6 +132,8 @@ static const u8 *const sOptionMenuItemsNames[MENUITEM_COUNT] =
     [MENUITEM_MATCHCALL]   = gText_MatchCalls,
     [MENUITEM_SOUND]       = gText_Sound,
     [MENUITEM_MUSIC]       = gText_MusicPlayback,
+    [MENUITEM_SFX]         = gText_SoundEffects,
+    [MENUITEM_CRIES]       = gText_PokemonCries,
     [MENUITEM_BUTTONMODE]  = gText_ButtonMode,
     [MENUITEM_UNITSYSTEM]  = gText_UnitSystem,
     [MENUITEM_MESSAGEBOX]  = gText_MessageBox,
@@ -202,6 +208,8 @@ static const u8 sText_Nicknames[]   = _("Toggle nickname prompt for new {PKMN}."
 static const u8 sText_MatchCall[]   = _("Toggle calls from other TRAINERS.");
 static const u8 sText_Sound[]       = _("Set audio output mode.");
 static const u8 sText_Music[]       = _("Toggle whether music is played or muted.");
+static const u8 sText_Sfx[]         = _("Toggle sound effect playback.");
+static const u8 sText_Cries[]       = _("Toggle POKéMON cry playback.");
 static const u8 sText_ButtonMode[]  = _("Set function of L/R Buttons.");
 static const u8 sText_UnitSystem[]  = _("Toggle between measuring systems.");
 static const u8 sText_MessageBox[]  = _("Choose message box color.");
@@ -219,6 +227,8 @@ static const u8 *const sOptionMenuItemDescriptions[MENUITEM_COUNT] =
     [MENUITEM_MATCHCALL]   = sText_MatchCall,
     [MENUITEM_SOUND]       = sText_Sound,
     [MENUITEM_MUSIC]       = sText_Music,
+    [MENUITEM_SFX]         = sText_Sfx,
+    [MENUITEM_CRIES]       = sText_Cries,
     [MENUITEM_BUTTONMODE]  = sText_ButtonMode,
     [MENUITEM_UNITSYSTEM]  = sText_UnitSystem,
     [MENUITEM_MESSAGEBOX]  = sText_MessageBox,
@@ -311,7 +321,9 @@ void CB2_InitOptionMenu(void)
         sOptions->sel[MENUITEM_NICKNAMES]   = gSaveBlock2Ptr->optionsGiveNicknames;
         sOptions->sel[MENUITEM_MATCHCALL]   = gSaveBlock2Ptr->optionsDisableMatchCall;
         sOptions->sel[MENUITEM_SOUND]       = gSaveBlock2Ptr->optionsSound;
-        sOptions->sel[MENUITEM_MUSIC]       = gSaveBlock2Ptr->optionsMuteMusic;        
+        sOptions->sel[MENUITEM_MUSIC]       = gSaveBlock2Ptr->optionsMuteMusic;
+        sOptions->sel[MENUITEM_SFX]         = gSaveBlock2Ptr->optionsMuteSfx;
+        sOptions->sel[MENUITEM_CRIES]       = gSaveBlock2Ptr->optionsMuteCries;                       
         sOptions->sel[MENUITEM_BUTTONMODE]  = gSaveBlock2Ptr->optionsButtonMode;
         sOptions->sel[MENUITEM_UNITSYSTEM]  = gSaveBlock2Ptr->optionsUnitSystem;
         sOptions->sel[MENUITEM_MESSAGEBOX]  = gSaveBlock2Ptr->optionsMessageBox;
@@ -504,6 +516,8 @@ static void Task_OptionMenuSave(u8 taskId)
     gSaveBlock2Ptr->optionsDisableMatchCall = sOptions->sel[MENUITEM_MATCHCALL];
     gSaveBlock2Ptr->optionsSound            = sOptions->sel[MENUITEM_SOUND];
     gSaveBlock2Ptr->optionsMuteMusic        = sOptions->sel[MENUITEM_MUSIC];
+    gSaveBlock2Ptr->optionsMuteSfx          = sOptions->sel[MENUITEM_SFX];
+    gSaveBlock2Ptr->optionsMuteCries        = sOptions->sel[MENUITEM_CRIES];
     gSaveBlock2Ptr->optionsButtonMode       = sOptions->sel[MENUITEM_BUTTONMODE];
     gSaveBlock2Ptr->optionsUnitSystem       = sOptions->sel[MENUITEM_UNITSYSTEM];
     gSaveBlock2Ptr->optionsMessageBox       = sOptions->sel[MENUITEM_MESSAGEBOX];

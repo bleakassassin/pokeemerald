@@ -303,6 +303,8 @@ extern const u8 gText_AttackStyle[];
 extern const u8 gText_MatchCalls[];
 extern const u8 gText_Sound[];
 extern const u8 gText_MusicPlayback[];
+extern const u8 gText_SoundEffects[];
+extern const u8 gText_PokemonCries[];
 extern const u8 gText_UnitSystem[];
 extern const u8 gText_MessageBox[];
 extern const u8 gText_Frame[];
