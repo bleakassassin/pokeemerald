@@ -261,6 +261,8 @@ void FadeInNewBGM(u16 songNum, u8 speed)
         songNum = 0;
     if (songNum == MUS_NONE)
         songNum = 0;
+    if (gSaveBlock2Ptr->optionsMuteMusic == TRUE)
+        songNum = 0;
     m4aSongNumStart(songNum);
     m4aMPlayImmInit(&gMPlayInfo_BGM);
     m4aMPlayVolumeControl(&gMPlayInfo_BGM, TRACKS_ALL, 0);
@@ -565,6 +567,8 @@ void PlayBGM(u16 songNum)
     if (gDisableMusic)
         songNum = 0;
     if (songNum == MUS_NONE)
+        songNum = 0;
+    if (gSaveBlock2Ptr->optionsMuteMusic == TRUE)
         songNum = 0;
     m4aSongNumStart(songNum);
 }

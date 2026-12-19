@@ -1402,6 +1402,7 @@ const u8 gText_AttackStyle[] = _("ATTACK STYLE");
 const u8 gText_GiveNicknames[] = _("GIVE NICKNAMES");
 const u8 gText_MatchCalls[] = _("MATCH CALLS");
 const u8 gText_Sound[] = _("SOUND");
+const u8 gText_MusicPlayback[] = _("MUSIC PLAYBACK");
 const u8 gText_UnitSystem[] = _("UNIT SYSTEM");
 const u8 gText_MessageBox[] = _("MESSAGE BOX");
 const u8 gText_Frame[] = _("FRAME");

@@ -105,6 +105,7 @@ static void SetDefaultOptions(void)
     gSaveBlock2Ptr->optionsUnitSystem = 0;
     gSaveBlock2Ptr->optionsMessageBox = OPTIONS_MESSAGE_BOX_GREEN;
     gSaveBlock2Ptr->optionsCurrentFont = FONT_NORMAL;
+    gSaveBlock2Ptr->optionsMuteMusic = FALSE;
 }
 
 static void ClearPokedexFlags(void)
