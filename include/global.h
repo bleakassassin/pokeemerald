@@ -430,7 +430,7 @@ struct BattleFrontier
     /*0xDDE*/ u16 arenaRecordStreaks[FRONTIER_LVL_MODE_COUNT];
     /*0xDE2*/ u16 factoryWinStreaks[2][FRONTIER_LVL_MODE_COUNT];
     /*0xDEA*/ u16 factoryRecordWinStreaks[2][FRONTIER_LVL_MODE_COUNT];
-    /*0xDF6*/ u16 factoryRentsCount[2][FRONTIER_LVL_MODE_COUNT];
+    /*0xDF2*/ u16 factoryRentsCount[2][FRONTIER_LVL_MODE_COUNT];
     /*0xDFA*/ u16 factoryRecordRentsCount[2][FRONTIER_LVL_MODE_COUNT];
     /*0xE02*/ u16 pikePrize;
     /*0xE04*/ u16 pikeWinStreaks[FRONTIER_LVL_MODE_COUNT];
@@ -537,7 +537,10 @@ struct SaveBlock2
              u16 optionsCurrentFont:3; // Specifies one of multiple fonts to use (Emerald, FR/LG, R/S Europe, R/S U.S., HG/SS)
              u16 optionsMessageBox:1; // OPTIONS_MESSAGE_BOX_[GREEN/BLUE]
              u16 optionsGiveNicknames:1; // OPTIONS_GIVE_NICNKAMES_[ON/OFF]
-             //u16 padding:10;
+             u16 optionsMuteMusic:1; // whether music should be muted
+             u16 optionsMuteSfx:1; // whether sfx should be muted
+             u16 optionsMuteCries:1; // whether cries should be muted
+             //u16 padding:7;
     /*0x18*/ struct Pokedex pokedex;
     /*0x90*/ u8 outfitId:7;
     /*0x90*/ u8 autoRun:1;
@@ -1058,7 +1061,7 @@ struct SaveBlock1
     /*0x2E20*/ u8 unlockedTrendySayings[NUM_TRENDY_SAYING_BYTES]; // Bitfield for unlockable Easy Chat words in EC_GROUP_TRENDY_SAYING
     /*0x2E25*/ //u8 padding5[3];
     /*0x2E28*/ OldMan oldMan;
-    /*0x2e64*/ struct DewfordTrend dewfordTrends[SAVED_TRENDS_COUNT];
+    /*0x2E68*/ struct DewfordTrend dewfordTrends[SAVED_TRENDS_COUNT];
     /*0x2e90*/ struct ContestWinner contestWinners[NUM_CONTEST_WINNERS]; // see CONTEST_WINNER_*
     /*0x3030*/ struct DayCare daycare;
     /*0x3150*/ struct LinkBattleRecords linkBattleRecords;

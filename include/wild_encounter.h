@@ -28,7 +28,8 @@ struct WildPokemonHeader
 };
 
 extern const struct WildPokemonHeader gWildMonHeaders[];
-extern u8 gChainEncounterStreak;
+extern u8 gLandChainEncounterStreak;
+extern u8 gFishChainEncounterStreak;
 extern u16 gLastWildSpecies;
 extern bool8 gIsFishingEncounter;
 

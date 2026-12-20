@@ -62,17 +62,13 @@ CaveOfOrigin_B4F_EventScript_Wallace::
 	faceplayer
 	msgbox CaveOfOrigin_B4F_Text_WallaceStory, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_CAVE_OF_ORIGIN_WALLACE, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	applywaitmovement LOCALID_CAVE_OF_ORIGIN_WALLACE, Common_Movement_WalkInPlaceFasterUp
 	delay 60
 	playse SE_PIN
-	applymovement LOCALID_CAVE_OF_ORIGIN_WALLACE, Common_Movement_ExclamationMark
-	waitmovement 0
-	applymovement LOCALID_CAVE_OF_ORIGIN_WALLACE, Common_Movement_Delay48
-	waitmovement 0
+	applywaitmovement LOCALID_CAVE_OF_ORIGIN_WALLACE, Common_Movement_ExclamationMark
+	applywaitmovement LOCALID_CAVE_OF_ORIGIN_WALLACE, Common_Movement_Delay48
 	delay 30
-	applymovement LOCALID_CAVE_OF_ORIGIN_WALLACE, Common_Movement_FacePlayer
-	waitmovement 0
+	applywaitmovement LOCALID_CAVE_OF_ORIGIN_WALLACE, Common_Movement_FacePlayer
 	message CaveOfOrigin_B4F_Text_WhereIsRayquaza
 	waitmessage
 	goto CaveOfOrigin_B4F_EventScript_WheresRayquaza
@@ -124,8 +120,7 @@ CaveOfOrigin_B4F_EventScript_Mewtwo::
 	delay 20
 	clearflag FLAG_HIDE_MEW_CAVE_OF_ORIGIN
 	addobject LOCALID_CAVE_OF_ORIGIN_MEW
-	applymovement LOCALID_CAVE_OF_ORIGIN_MEW, CaveOfOrigin_B4F_Movement_MewAppearsNearPlayer
-	waitmovement 0
+	applywaitmovement LOCALID_CAVE_OF_ORIGIN_MEW, CaveOfOrigin_B4F_Movement_MewAppearsNearPlayer
 	delay 60
 	special SpawnCameraObject
 	applymovement LOCALID_CAVE_OF_ORIGIN_MEW, CaveOfOrigin_B4F_Movement_MewFloatsToRoomCenter
@@ -133,8 +128,7 @@ CaveOfOrigin_B4F_EventScript_Mewtwo::
 	waitmovement 0
 	delay 20
 	setvar VAR_SOOTOPOLIS_CITY_STATE, 8
-	applymovement LOCALID_CAVE_OF_ORIGIN_MEW, CaveOfOrigin_B4F_Movement_MewFloatsToRight
-	waitmovement 0
+	applywaitmovement LOCALID_CAVE_OF_ORIGIN_MEW, CaveOfOrigin_B4F_Movement_MewFloatsToRight
 	delay 40
 	playmoncry SPECIES_MEW, CRY_MODE_NORMAL
 	waitmoncry
@@ -147,8 +141,7 @@ CaveOfOrigin_B4F_EventScript_MewtwoLava::
 	special SpawnCameraObject
 	lock
 	delay 60
-	applymovement LOCALID_CAVE_OF_ORIGIN_MEW, CaveOfOrigin_B4F_Movement_MewFloatsToLeft
-	waitmovement 0
+	applywaitmovement LOCALID_CAVE_OF_ORIGIN_MEW, CaveOfOrigin_B4F_Movement_MewFloatsToLeft
 	delay 40
 	setvar VAR_SOOTOPOLIS_CITY_STATE, 9
 	playmoncry SPECIES_MEW, CRY_MODE_NORMAL
@@ -162,11 +155,9 @@ CaveOfOrigin_B4F_EventScript_MewtwoWater::
 	special SpawnCameraObject
 	lock
 	delay 60
-	applymovement LOCALID_CAVE_OF_ORIGIN_MEW, CaveOfOrigin_B4F_Movement_MewFloatsToRight
-	waitmovement 0
+	applywaitmovement LOCALID_CAVE_OF_ORIGIN_MEW, CaveOfOrigin_B4F_Movement_MewFloatsToRight
 	delay 60
-	applymovement LOCALID_CAVE_OF_ORIGIN_MEW, CaveOfOrigin_B4F_Movement_MewLookAround
-	waitmovement 0
+	applywaitmovement LOCALID_CAVE_OF_ORIGIN_MEW, CaveOfOrigin_B4F_Movement_MewLookAround
 	setvar VAR_SOOTOPOLIS_CITY_STATE, 10
 	playmoncry SPECIES_MEW, CRY_MODE_NORMAL
 	waitmoncry
@@ -181,8 +172,7 @@ CaveOfOrigin_B4F_EventScript_MewtwoBattle::
 	waitse
 	delay 20
 	playse SE_M_DETECT
-	applymovement LOCALID_CAVE_OF_ORIGIN_MEW, CaveOfOrigin_B4F_Movement_MewHide
-	waitmovement 0
+	applywaitmovement LOCALID_CAVE_OF_ORIGIN_MEW, CaveOfOrigin_B4F_Movement_MewHide
 	delay 40
 	playmoncry SPECIES_MEWTWO, CRY_MODE_ENCOUNTER
 	setflag FLAG_HIDE_MEW_CAVE_OF_ORIGIN

@@ -2602,7 +2602,11 @@ void CreateMonWithNature(struct Pokemon *mon, u16 species, u8 level, u8 fixedIV,
 
     if (FlagGet(FLAG_RECEIVED_SHINY_CHARM) == TRUE)
         shinyRolls += 4;
-    shinyRolls += (gChainEncounterStreak * 2);
+
+    if (gIsFishingEncounter == TRUE)
+        shinyRolls += (gFishChainEncounterStreak * 2);
+    else
+        shinyRolls += (gLandChainEncounterStreak * 2);
 
     do
     {
@@ -2613,6 +2617,9 @@ void CreateMonWithNature(struct Pokemon *mon, u16 species, u8 level, u8 fixedIV,
         shinyValue = GET_SHINY_VALUE(otId, personality);
         i++;
     } while (shinyValue >= SHINY_ODDS && i < shinyRolls);
+
+    if (shinyValue < SHINY_ODDS && gIsFishingEncounter == TRUE)
+        gFishChainEncounterStreak = 0;
 
     CreateMon(mon, species, level, fixedIV, TRUE, personality, OT_ID_PLAYER_ID, 0);
 }
@@ -2632,7 +2639,11 @@ void CreateMonWithGenderNatureLetter(struct Pokemon *mon, u16 species, u8 level,
 
     if (FlagGet(FLAG_RECEIVED_SHINY_CHARM) == TRUE)
         shinyRolls += 4;
-    shinyRolls += (gChainEncounterStreak * 2);
+
+    if (gIsFishingEncounter == TRUE)
+        shinyRolls += (gFishChainEncounterStreak * 2);
+    else
+        shinyRolls += (gLandChainEncounterStreak * 2);
 
     if ((u8)(unownLetter - 1) < NUM_UNOWN_FORMS)
     {
@@ -2659,6 +2670,9 @@ void CreateMonWithGenderNatureLetter(struct Pokemon *mon, u16 species, u8 level,
         i++;
         } while (shinyValue >= SHINY_ODDS && i < shinyRolls);
     }
+
+    if (shinyValue < SHINY_ODDS && gIsFishingEncounter == TRUE)
+        gFishChainEncounterStreak = 0;
 
     CreateMon(mon, species, level, fixedIV, TRUE, personality, OT_ID_PLAYER_ID, 0);
 }
@@ -4526,21 +4540,21 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
         {
             retVal = substruct3->championRibbon
                 | (substruct3->coolRibbon << 1)
-                | (substruct3->beautyRibbon << 4)
-                | (substruct3->cuteRibbon << 7)
-                | (substruct3->smartRibbon << 10)
-                | (substruct3->toughRibbon << 13)
-                | (substruct3->winningRibbon << 16)
-                | (substruct3->victoryRibbon << 17)
-                | (substruct3->artistRibbon << 18)
-                | (substruct3->effortRibbon << 19)
-                | (substruct3->marineRibbon << 20)
-                | (substruct3->landRibbon << 21)
-                | (substruct3->skyRibbon << 22)
-                | (substruct3->countryRibbon << 23)
-                | (substruct3->nationalRibbon << 24)
-                | (substruct3->earthRibbon << 25)
-                | (substruct3->worldRibbon << 26);
+                | (substruct3->beautyRibbon << (1 + CONTEST_RIBBON_BITS * 1))
+                | (substruct3->cuteRibbon << (1 + CONTEST_RIBBON_BITS * 2))
+                | (substruct3->smartRibbon << (1 + CONTEST_RIBBON_BITS * 3))
+                | (substruct3->toughRibbon << (1 + CONTEST_RIBBON_BITS * 4))
+                | (substruct3->winningRibbon << (1 + CONTEST_RIBBON_BITS * 5 + 0))
+                | (substruct3->victoryRibbon << (1 + CONTEST_RIBBON_BITS * 5 + 1))
+                | (substruct3->artistRibbon << (1 + CONTEST_RIBBON_BITS * 5 + 2))
+                | (substruct3->effortRibbon << (1 + CONTEST_RIBBON_BITS * 5 + 3))
+                | (substruct3->marineRibbon << (1 + CONTEST_RIBBON_BITS * 5 + 4))
+                | (substruct3->landRibbon << (1 + CONTEST_RIBBON_BITS * 5 + 5))
+                | (substruct3->skyRibbon << (1 + CONTEST_RIBBON_BITS * 5 + 6))
+                | (substruct3->countryRibbon << (1 + CONTEST_RIBBON_BITS * 5 + 7))
+                | (substruct3->nationalRibbon << (1 + CONTEST_RIBBON_BITS * 5 + 8))
+                | (substruct3->earthRibbon << (1 + CONTEST_RIBBON_BITS * 5 + 9))
+                | (substruct3->worldRibbon << (1 + CONTEST_RIBBON_BITS * 5 + 10));
         }
         break;
     default:

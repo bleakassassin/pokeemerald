@@ -675,7 +675,7 @@ static void Task_EvolutionScene(u8 taskId)
     case EVOSTATE_INTRO_SOUND:
         if (EvoScene_IsMonAnimFinished(sEvoStructPtr->preEvoSpriteId))
         {
-            PlaySE(MUS_EVOLUTION_INTRO);
+            PlayBGM(MUS_EVOLUTION_INTRO);
             gTasks[taskId].tState++;
         }
         break;
@@ -735,14 +735,11 @@ static void Task_EvolutionScene(u8 taskId)
         }
         break;
     case EVOSTATE_RESTORE_SCREEN: // stop music, return screen to pre-fade state
-        if (IsSEPlaying())
-        {
-            m4aMPlayAllStop();
-            memcpy(&gPlttBufferUnfaded[BG_PLTT_ID(2)], sEvoStructPtr->savedPalette, sizeof(sEvoStructPtr->savedPalette));
-            RestoreBgAfterAnim();
-            BeginNormalPaletteFade(0x1C, 0, 0x10, 0, RGB_BLACK);
-            gTasks[taskId].tState++;
-        }
+        m4aMPlayAllStop();
+        memcpy(&gPlttBufferUnfaded[BG_PLTT_ID(2)], sEvoStructPtr->savedPalette, sizeof(sEvoStructPtr->savedPalette));
+        RestoreBgAfterAnim();
+        BeginNormalPaletteFade(0x1C, 0, 0x10, 0, RGB_BLACK);
+        gTasks[taskId].tState++;
         break;
     case EVOSTATE_EVO_MON_ANIM:
         if (!gPaletteFade.active)
@@ -1087,7 +1084,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
         if (IsCryFinished())
         {
             m4aSongNumStop(MUS_EVOLUTION);
-            PlaySE(MUS_EVOLUTION_INTRO);
+            PlayBGM(MUS_EVOLUTION_INTRO);
             gTasks[taskId].tState++;
         }
         break;

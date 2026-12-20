@@ -64,7 +64,8 @@ static bool8 IsAbilityAllowingEncounter(u8 level);
 
 EWRAM_DATA static u8 sWildEncountersDisabled = 0;
 EWRAM_DATA static u32 sFeebasRngValue = 0;
-EWRAM_DATA u8 gChainEncounterStreak = 0;
+EWRAM_DATA u8 gLandChainEncounterStreak = 0;
+EWRAM_DATA u8 gFishChainEncounterStreak = 0;
 EWRAM_DATA u16 gLastWildSpecies = SPECIES_NONE;
 EWRAM_DATA bool8 gIsFishingEncounter = FALSE;
 
@@ -407,22 +408,25 @@ static void CreateWildMon(u16 species, u8 level)
     ZeroEnemyPartyMons();
     checkCuteCharm = TRUE;
 
-    if (species == gLastWildSpecies)
+    if (gIsFishingEncounter == TRUE)
+    {
+        gLandChainEncounterStreak = 0;
+        if (gFishChainEncounterStreak <= 40)
+            gFishChainEncounterStreak++;
+    }
+
+    else if (species == gLastWildSpecies)
     {
         if (gMapHeader.mapType == MAP_TYPE_ROUTE && (MetatileBehavior_IsLandWildEncounter(MapGridGetMetatileBehaviorAt(x, y)) == TRUE))
         {
-            if (gChainEncounterStreak <= 40)
-                gChainEncounterStreak++;
-        }
-        else if (gIsFishingEncounter == TRUE)
-        {
-            if (gChainEncounterStreak <= 20)
-                gChainEncounterStreak += 2;
+            if (gLandChainEncounterStreak <= 40)
+                gLandChainEncounterStreak++;
         }
     }
+
     else
     {
-        gChainEncounterStreak = 0;
+        gLandChainEncounterStreak = 0;
         gLastWildSpecies = species;
     }
 

@@ -1330,9 +1330,9 @@ static void SpriteCB_Ball_Capture_Step(struct Sprite *sprite)
         UpdateOamPriorityInAllHealthboxes(1);
         m4aMPlayAllStop();
         if (!IsSpeciesInHoennDex(GetMonData(&gEnemyParty[gBattlerPartyIndexes[gBattleAnimAttacker]], MON_DATA_SPECIES)))
-            PlaySE(MUS_RG_CAUGHT_INTRO);
+            PlayBGM(MUS_RG_CAUGHT_INTRO);
         else
-            PlaySE(MUS_EVOLVED);
+            PlayBGM(MUS_EVOLVED);
     }
     else if (sprite->sTimer == 315)
     {

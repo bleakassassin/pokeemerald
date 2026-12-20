@@ -183,7 +183,8 @@ void PlayFanfareByFanfareNum(u8 fanfareNum)
     m4aMPlayStop(&gMPlayInfo_BGM);
     songNum = sFanfares[fanfareNum].songNum;
     sFanfareCounter = sFanfares[fanfareNum].duration;
-    m4aSongNumStart(songNum);
+    if (gSaveBlock2Ptr->optionsMuteMusic == FALSE)
+        m4aSongNumStart(songNum);
 }
 
 bool8 WaitFanfare(bool8 stop)
@@ -260,6 +261,8 @@ void FadeInNewBGM(u16 songNum, u8 speed)
     if (gDisableMusic)
         songNum = 0;
     if (songNum == MUS_NONE)
+        songNum = 0;
+    if (gSaveBlock2Ptr->optionsMuteMusic == TRUE)
         songNum = 0;
     m4aSongNumStart(songNum);
     m4aMPlayImmInit(&gMPlayInfo_BGM);
@@ -375,6 +378,9 @@ void PlayCryInternal(u16 species, s8 pan, s8 volume, u8 priority, u8 mode)
     u32 chorus;
     u32 index;
     u8 table;
+
+    if (gSaveBlock2Ptr->optionsMuteCries == TRUE)
+        return;
 
     species--;
 
@@ -566,17 +572,21 @@ void PlayBGM(u16 songNum)
         songNum = 0;
     if (songNum == MUS_NONE)
         songNum = 0;
+    if (gSaveBlock2Ptr->optionsMuteMusic == TRUE)
+        songNum = 0;
     m4aSongNumStart(songNum);
 }
 
 void PlaySE(u16 songNum)
 {
-    m4aSongNumStart(songNum);
+    if (gSaveBlock2Ptr->optionsMuteSfx == FALSE)
+        m4aSongNumStart(songNum);
 }
 
 void PlaySE12WithPanning(u16 songNum, s8 pan)
 {
-    m4aSongNumStart(songNum);
+    if (gSaveBlock2Ptr->optionsMuteSfx == FALSE)
+        m4aSongNumStart(songNum);
     m4aMPlayImmInit(&gMPlayInfo_SE1);
     m4aMPlayImmInit(&gMPlayInfo_SE2);
     m4aMPlayPanpotControl(&gMPlayInfo_SE1, TRACKS_ALL, pan);
@@ -585,14 +595,16 @@ void PlaySE12WithPanning(u16 songNum, s8 pan)
 
 void PlaySE1WithPanning(u16 songNum, s8 pan)
 {
-    m4aSongNumStart(songNum);
+    if (gSaveBlock2Ptr->optionsMuteSfx == FALSE)
+        m4aSongNumStart(songNum);
     m4aMPlayImmInit(&gMPlayInfo_SE1);
     m4aMPlayPanpotControl(&gMPlayInfo_SE1, TRACKS_ALL, pan);
 }
 
 void PlaySE2WithPanning(u16 songNum, s8 pan)
 {
-    m4aSongNumStart(songNum);
+    if (gSaveBlock2Ptr->optionsMuteSfx == FALSE)
+        m4aSongNumStart(songNum);
     m4aMPlayImmInit(&gMPlayInfo_SE2);
     m4aMPlayPanpotControl(&gMPlayInfo_SE2, TRACKS_ALL, pan);
 }
