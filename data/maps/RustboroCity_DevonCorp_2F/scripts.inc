@@ -81,10 +81,8 @@ RustboroCity_DevonCorp_2F_EventScript_AddFossilCount::
 RustboroCity_DevonCorp_2F_EventScript_NoticeFossil::
 	closemessage
 	playse SE_PIN
-	applymovement LOCALID_FOSSIL_SCIENTIST, Common_Movement_ExclamationMark
-	waitmovement 0
-	applymovement LOCALID_FOSSIL_SCIENTIST, Common_Movement_Delay48
-	waitmovement 0
+	applywaitmovement LOCALID_FOSSIL_SCIENTIST, Common_Movement_ExclamationMark
+	applywaitmovement LOCALID_FOSSIL_SCIENTIST, Common_Movement_Delay48
 	msgbox RustboroCity_DevonCorp_2F_Text_WantToBringFossilBackToLife, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, RustboroCity_DevonCorp_2F_EventScript_DeclineGiveFossil
 	goto_if_ge VAR_TEMP_1, 2, RustboroCity_DevonCorp_2F_EventScript_ChooseFossil

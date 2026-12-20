@@ -100,12 +100,9 @@ RivalsHouse_2F_EventScript_Rival::
 RivalsHouse_2F_EventScript_May::
 	msgbox RivalsHouse_2F_Text_MayGettingReady, MSGBOX_DEFAULT
 	playbgm MUS_ENCOUNTER_MAY, TRUE
-	applymovement VAR_LAST_TALKED, Common_Movement_FacePlayer
-	waitmovement 0
-	applymovement VAR_LAST_TALKED, Common_Movement_ExclamationMark
-	waitmovement 0
-	applymovement VAR_LAST_TALKED, Common_Movement_Delay48
-	waitmovement 0
+	applywaitmovement VAR_LAST_TALKED, Common_Movement_FacePlayer
+	applywaitmovement VAR_LAST_TALKED, Common_Movement_ExclamationMark
+	applywaitmovement VAR_LAST_TALKED, Common_Movement_Delay48
 	msgbox RivalsHouse_2F_Text_MayWhoAreYou, MSGBOX_DEFAULT
 	closemessage
 	goto_if_eq VAR_FACING, DIR_EAST, RivalsHouse_2F_EventScript_MeetMayEast
@@ -153,12 +150,9 @@ RivalsHouse_2F_Movement_PlayerWatchMayEast:
 RivalsHouse_2F_EventScript_Brendan::
 	msgbox RivalsHouse_2F_Text_BrendanGettingReady, MSGBOX_DEFAULT
 	playbgm MUS_ENCOUNTER_BRENDAN, TRUE
-	applymovement VAR_LAST_TALKED, Common_Movement_FacePlayer
-	waitmovement 0
-	applymovement VAR_LAST_TALKED, Common_Movement_ExclamationMark
-	waitmovement 0
-	applymovement VAR_LAST_TALKED, Common_Movement_Delay48
-	waitmovement 0
+	applywaitmovement VAR_LAST_TALKED, Common_Movement_FacePlayer
+	applywaitmovement VAR_LAST_TALKED, Common_Movement_ExclamationMark
+	applywaitmovement VAR_LAST_TALKED, Common_Movement_Delay48
 	msgbox RivalsHouse_2F_Text_BrendanWhoAreYou, MSGBOX_DEFAULT
 	closemessage
 	goto_if_eq VAR_FACING, DIR_WEST, RivalsHouse_2F_EventScript_MeetBrendanWest
@@ -204,8 +198,7 @@ RivalsHouse_2F_Movement_PlayerWatchBrendanWest:
 	step_end
 
 RivalsHouse_2F_EventScript_RivalPostLilycove::
-	applymovement VAR_LAST_TALKED, Common_Movement_FacePlayer
-	waitmovement 0
+	applywaitmovement VAR_LAST_TALKED, Common_Movement_FacePlayer
 	checkplayergender
 	call_if_eq VAR_RESULT, MALE, RivalsHouse_2F_EventScript_MayPostLilycove
 	call_if_eq VAR_RESULT, FEMALE, RivalsHouse_2F_EventScript_BrendanPostLilycove

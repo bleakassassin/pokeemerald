@@ -61,13 +61,11 @@ BattleFrontier_BattleTowerMultiBattleRoom_EventScript_OpponentsEnter::
 	goto_if_eq VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_LINK_MULTIS, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_DoOpponentIntrosLink
 	tower_getopponentintro 0
 	delay 15
-	applymovement LOCALID_TOWER_MULTI_BATTLE_OPPONENT_1, Common_Movement_WalkInPlaceLeft
-	waitmovement 0
+	applywaitmovement LOCALID_TOWER_MULTI_BATTLE_OPPONENT_1, Common_Movement_WalkInPlaceLeft
 	msgbox gStringVar4, MSGBOX_DEFAULT
 	waitmessage
 	tower_getopponentintro 1
-	applymovement LOCALID_TOWER_MULTI_BATTLE_OPPONENT_2, Common_Movement_WalkInPlaceLeft
-	waitmovement 0
+	applywaitmovement LOCALID_TOWER_MULTI_BATTLE_OPPONENT_2, Common_Movement_WalkInPlaceLeft
 	msgbox gStringVar4, MSGBOX_DEFAULT
 	waitmessage
 	goto BattleFrontier_BattleTowerMultiBattleRoom_EventScript_DoTowerBattle
@@ -75,14 +73,12 @@ BattleFrontier_BattleTowerMultiBattleRoom_EventScript_OpponentsEnter::
 BattleFrontier_BattleTowerMultiBattleRoom_EventScript_DoOpponentIntrosLink::
 	tower_getopponentintro 0
 	delay 15
-	applymovement LOCALID_TOWER_MULTI_BATTLE_OPPONENT_1, Common_Movement_WalkInPlaceLeft
-	waitmovement 0
+	applywaitmovement LOCALID_TOWER_MULTI_BATTLE_OPPONENT_1, Common_Movement_WalkInPlaceLeft
 	messageautoscroll gStringVar4
 	waitmessage
 	delay 48
 	tower_getopponentintro 1
-	applymovement LOCALID_TOWER_MULTI_BATTLE_OPPONENT_2, Common_Movement_WalkInPlaceLeft
-	waitmovement 0
+	applywaitmovement LOCALID_TOWER_MULTI_BATTLE_OPPONENT_2, Common_Movement_WalkInPlaceLeft
 	messageautoscroll gStringVar4
 	waitmessage
 	delay 48

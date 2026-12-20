@@ -21,14 +21,12 @@ SlateportCity_BattleTentBattleRoom_OnFrame:
 SlateportCity_BattleTentBattleRoom_EventScript_EnterRoom::
 	special SpawnCameraObject
 	setobjectxyperm LOCALID_CAMERA, 4, 4
-	applymovement LOCALID_PLAYER, SlateportCity_BattleTentBattleRoom_Movement_PlayerEnter
-	waitmovement 0
+	applywaitmovement LOCALID_PLAYER, SlateportCity_BattleTentBattleRoom_Movement_PlayerEnter
 	factory_setopponentgfx
 	setobjectxyperm LOCALID_SLATEPORT_TENT_BATTLE_OPPONENT, 5, 1
 	removeobject LOCALID_SLATEPORT_TENT_BATTLE_OPPONENT
 	addobject LOCALID_SLATEPORT_TENT_BATTLE_OPPONENT
-	applymovement LOCALID_SLATEPORT_TENT_BATTLE_OPPONENT, SlateportCity_BattleTentBattleRoom_Movement_OpponentEnter
-	waitmovement 0
+	applywaitmovement LOCALID_SLATEPORT_TENT_BATTLE_OPPONENT, SlateportCity_BattleTentBattleRoom_Movement_OpponentEnter
 	battletent_getopponentintro
 	lockall
 	msgbox gStringVar4, MSGBOX_DEFAULT
