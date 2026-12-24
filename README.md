@@ -1,11 +1,13 @@
-# Pokémon Emerald
+# Pokémon Revelation
 
-This is a decompilation of Pokémon Emerald.
+Pokémon Revelation is a vanilla quality-of-life enhancement decompilation project for Pokémon Emerald. The aim of Pokémon Revelation is to add as many QoL features from the more recent games as reasonably possible while looking and feeling just like vanilla Emerald and maintaining compatibility with the official games.
 
-It builds the following ROM:
+This branch is for the standard Emerald UPPERCASE version of the project. For the decap version, switch to the `rev-decap` branch.
 
-* [**pokeemerald.gba**](https://datomatic.no-intro.org/index.php?page=show_record&s=23&n=1961) `sha1: f3ae088181bf583e55daf962a92bb46f4f1d07b7`
+---
 
 To set up the repository, see [INSTALL.md](INSTALL.md).
 
 For contacts and other pret projects, see [pret.github.io](https://pret.github.io/).
+
+Discord contact: RichterSnipes
